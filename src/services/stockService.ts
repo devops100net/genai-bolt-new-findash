@@ -1,5 +1,3 @@
-import { delay } from '../utils/helpers';
-
 export interface Stock {
   symbol: string;
   name: string;
@@ -9,31 +7,51 @@ export interface Stock {
   isPositive: boolean;
 }
 
-// This would typically fetch from a real API
+const STOCK_SYMBOLS = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA'];
+
+interface YahooChartMeta {
+  regularMarketPrice?: number;
+  previousClose?: number;
+  shortName?: string;
+  symbol?: string;
+}
+
+async function fetchYahooQuote(symbol: string): Promise<YahooChartMeta | null> {
+  const base = import.meta.env.VITE_YAHOO_PROXY_URL ?? '/api/yahoo';
+  const url = `${base}/v8/finance/chart/${symbol}?interval=1d&range=5d`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const json = await res.json();
+    const result = json?.chart?.result?.[0];
+    return result?.meta ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export const fetchStocks = async (): Promise<Stock[]> => {
-  // Simulate network delay
-  await delay(1200);
-  
-  // Mock data for demonstration
-  return [
-    { symbol: 'AAPL', name: 'Apple Inc.', price: 189.30, change: +1.24, percentChange: +0.66, isPositive: true },
-    { symbol: 'MSFT', name: 'Microsoft Corp.', price: 402.56, change: +5.12, percentChange: +1.29, isPositive: true },
-    { symbol: 'GOOGL', name: 'Alphabet Inc.', price: 143.96, change: -0.22, percentChange: -0.15, isPositive: false },
-    { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 175.35, change: +2.34, percentChange: +1.35, isPositive: true },
-    { symbol: 'TSLA', name: 'Tesla Inc.', price: 193.57, change: -0.51, percentChange: -0.26, isPositive: false },
-  ];
-  
-  // In a real implementation, we would fetch from an API:
-  // const API_KEY = 'your_api_key';
-  // const symbols = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'TSLA'];
-  // const response = await fetch(`https://finnhub.io/api/v1/quote?symbol=${symbols.join(',')}&token=${API_KEY}`);
-  // const data = await response.json();
-  // return data.map(item => ({
-  //   symbol: item.symbol,
-  //   name: item.companyName,
-  //   price: item.latestPrice,
-  //   change: item.change,
-  //   percentChange: item.changePercent,
-  //   isPositive: item.change >= 0
-  // }));
+  const results = await Promise.all(
+    STOCK_SYMBOLS.map(async (symbol) => {
+      const meta = await fetchYahooQuote(symbol);
+      const name = meta?.shortName ?? symbol;
+      if (meta?.regularMarketPrice == null) {
+        return { symbol, name, price: 0, change: 0, percentChange: 0, isPositive: true };
+      }
+      const price = meta.regularMarketPrice;
+      const prev = meta.previousClose ?? price;
+      const change = price - prev;
+      const percentChange = prev ? (change / prev) * 100 : 0;
+      const isPositive = percentChange >= 0;
+      return {
+        symbol,
+        name,
+        price: Math.round(price * 100) / 100,
+        change: Math.round(change * 100) / 100,
+        percentChange: Math.round(percentChange * 100) / 100,
+        isPositive,
+      };
+    })
+  );
+  return results.filter((s) => s.price > 0);
 };

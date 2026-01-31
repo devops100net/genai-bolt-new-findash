@@ -41,13 +41,7 @@ const MarketOverview: React.FC = () => {
     );
   }
 
-  // Mocked data for demonstration
-  const indices = [
-    { id: 'sp500', name: 'S&P 500', value: '4,891.15', change: '+0.57%', isPositive: true },
-    { id: 'nasdaq', name: 'NASDAQ', value: '15,628.95', change: '+1.02%', isPositive: true },
-    { id: 'djia', name: 'Dow Jones', value: '38,996.39', change: '-0.08%', isPositive: false },
-    { id: 'r2000', name: 'Russell 2000', value: '2,008.12', change: '+0.68%', isPositive: true },
-  ];
+  const indices = data ?? [];
 
   return (
     <motion.div 

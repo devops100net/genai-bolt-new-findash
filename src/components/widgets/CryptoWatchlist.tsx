@@ -12,14 +12,7 @@ const CryptoWatchlist: React.FC = () => {
     queryFn: fetchCryptos,
   });
 
-  // Mocked data for demonstration
-  const cryptos = [
-    { symbol: 'BTC', name: 'Bitcoin', price: 61245.78, change: +1243.56, percentChange: +2.07, isPositive: true },
-    { symbol: 'ETH', name: 'Ethereum', price: 3291.45, change: +54.23, percentChange: +1.68, isPositive: true },
-    { symbol: 'SOL', name: 'Solana', price: 103.12, change: -2.34, percentChange: -2.22, isPositive: false },
-    { symbol: 'ADA', name: 'Cardano', price: 0.59, change: +0.02, percentChange: +3.51, isPositive: true },
-    { symbol: 'DOT', name: 'Polkadot', price: 7.23, change: -0.12, percentChange: -1.63, isPositive: false },
-  ];
+  const cryptos = data ?? [];
 
   if (isLoading) {
     return (

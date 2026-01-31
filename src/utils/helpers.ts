@@ -26,6 +26,12 @@ export const truncateText = (text: string, maxLength: number): string => {
   return text.slice(0, maxLength) + '...';
 };
 
+// Small random variation (±pct) for mock data so refetch shows "updated" values
+export const randomVariation = (value: number, pct: number = 0.3): number => {
+  const wiggle = (Math.random() - 0.5) * 2 * pct * (value / 100);
+  return Math.round((value + wiggle) * 100) / 100;
+};
+
 // Generate random color based on string (useful for consistent colors for symbols)
 export const stringToColor = (str: string): string => {
   let hash = 0;

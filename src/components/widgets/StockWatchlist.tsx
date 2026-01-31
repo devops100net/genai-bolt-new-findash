@@ -12,14 +12,7 @@ const StockWatchlist: React.FC = () => {
     queryFn: fetchStocks,
   });
 
-  // Mocked data for demonstration
-  const stocks = [
-    { symbol: 'AAPL', name: 'Apple Inc.', price: 189.30, change: +1.24, percentChange: +0.66, isPositive: true },
-    { symbol: 'MSFT', name: 'Microsoft Corp.', price: 402.56, change: +5.12, percentChange: +1.29, isPositive: true },
-    { symbol: 'GOOGL', name: 'Alphabet Inc.', price: 143.96, change: -0.22, percentChange: -0.15, isPositive: false },
-    { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 175.35, change: +2.34, percentChange: +1.35, isPositive: true },
-    { symbol: 'TSLA', name: 'Tesla Inc.', price: 193.57, change: -0.51, percentChange: -0.26, isPositive: false },
-  ];
+  const stocks = data ?? [];
 
   if (isLoading) {
     return (

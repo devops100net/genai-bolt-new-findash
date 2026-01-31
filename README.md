@@ -21,9 +21,19 @@ A modern financial dashboard built with React, featuring:
 
 ## Getting Started
 
+**Requirements:** Node.js 18 or 20+ (Vite 5 and dependencies need it.)
+
 1. Clone the repository
 2. Install dependencies: `npm install`
 3. Start development server: `npm run dev`
+
+**Optional:** To clear the "caniuse-lite is outdated" warning, run:  
+`npx update-browserslist-db@latest`
+
+## Data sources (real, up-to-date)
+
+- **Market indices & stocks:** [Yahoo Finance](https://finance.yahoo.com/) (via Vite dev proxy to avoid CORS). In development, requests to `/api/yahoo` are proxied to Yahoo. For production, either deploy with a server that proxies `/api/yahoo` to `https://query1.finance.yahoo.com`, or set `VITE_YAHOO_PROXY_URL` to your proxy URL.
+- **Crypto:** [CoinGecko API](https://www.coingecko.com/en/api) (free, no API key). Fetched directly from the browser.
 
 ## Features
 

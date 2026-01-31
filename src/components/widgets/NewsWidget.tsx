@@ -11,41 +11,7 @@ const NewsWidget: React.FC = () => {
     queryFn: fetchFinancialNews,
   });
 
-  // Mocked data for demonstration
-  const newsItems = [
-    {
-      id: 1,
-      title: 'Fed Signals Possible Rate Cut in September Amid Cooling Inflation',
-      source: 'Bloomberg',
-      date: new Date('2023-07-27T14:32:00Z'),
-      url: '#',
-      image: 'https://images.pexels.com/photos/6801647/pexels-photo-6801647.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
-    },
-    {
-      id: 2,
-      title: 'Apple Beats Earnings Expectations, iPhone Sales Surge in China',
-      source: 'CNBC',
-      date: new Date('2023-07-27T12:15:00Z'),
-      url: '#',
-      image: 'https://images.pexels.com/photos/270657/pexels-photo-270657.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
-    },
-    {
-      id: 3,
-      title: 'Bitcoin Extends Rally Above $40,000 as Crypto Market Confidence Returns',
-      source: 'CoinDesk',
-      date: new Date('2023-07-27T10:45:00Z'),
-      url: '#',
-      image: 'https://images.pexels.com/photos/844124/pexels-photo-844124.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
-    },
-    {
-      id: 4,
-      title: 'Oil Prices Rise on Signs of Tightening Global Supply',
-      source: 'Reuters',
-      date: new Date('2023-07-27T09:20:00Z'),
-      url: '#',
-      image: 'https://images.pexels.com/photos/247763/pexels-photo-247763.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'
-    },
-  ];
+  const newsItems = data ?? [];
 
   if (isLoading) {
     return (
